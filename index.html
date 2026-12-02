@@ -262,15 +262,68 @@
 
   /* como se joga */
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
-  .step { background: var(--ink-2); border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px; }
+  .step { position: relative; overflow: hidden; min-width: 0; background: var(--ink-2); border: 1px solid var(--line); border-radius: 18px; }
   .step::before {
     counter-increment: step; content: counter(step);
-    display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; margin-bottom: 14px;
+    position: absolute; top: 16px; left: 16px; z-index: 2;
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
     font-family: "Cinzel", serif; font-weight: 800; font-size: 20px; color: var(--ink);
     background: linear-gradient(180deg, var(--gold), var(--gold-deep));
   }
+  .step-body { padding: 24px 22px 26px; border-top: 1px solid var(--line); }
   .step h3 { font-size: 21px; margin-bottom: 8px; }
-  .step p { margin: 0; color: #cfd4df; font-size: 15.5px; }
+  .step p { margin: 0; color: #cfd4df; font-size: 16px; }
+  /* Cenas ilustrativas com as artes do jogo, sem simular controles clicáveis. */
+  .step-scene {
+    position: relative; height: 256px; overflow: hidden; isolation: isolate;
+    background: radial-gradient(ellipse at 50% 75%, rgba(255,209,64,.13), transparent 70%), #151a24;
+  }
+  .step-scene picture { display: block; }
+  .step-scene img { width: 100%; height: auto; filter: drop-shadow(0 6px 6px rgba(0,0,0,.4)); }
+  .scene-label { position: absolute; top: 23px; left: 62px; right: 16px; text-align: right; line-height: 1.4; color: #cfd4df; font-size: 14px; font-weight: 600; }
+  .shop-line { position: absolute; inset: 84px 14px 36px; display: flex; align-items: center; gap: 6px; }
+  .shop-unit {
+    position: relative; flex: 1; min-width: 0; padding: 6px 2px 22px; border-radius: 8px;
+    background: linear-gradient(180deg, rgba(78,159,187,.16), rgba(18,21,28,.9));
+    border: 1px solid rgba(169,176,192,.25);
+  }
+  .shop-unit:nth-child(1) { transform: rotate(-8deg) translateY(7px); }
+  .shop-unit:nth-child(2) { transform: rotate(-4deg); }
+  .shop-unit:nth-child(4) { transform: rotate(4deg); }
+  .shop-unit:nth-child(5) { transform: rotate(8deg) translateY(7px); }
+  .shop-unit--chosen {
+    flex: 1.4; z-index: 1; transform: translateY(-8px);
+    border-color: var(--gold); background: linear-gradient(180deg, rgba(255,209,64,.19), #26201b);
+    box-shadow: 0 0 24px rgba(255,209,64,.15);
+  }
+  .shop-price { position: absolute; bottom: 3px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 4px; font-size: 14px; color: var(--gold); font-weight: 700; }
+  .shop-price::before { content: ""; width: 10px; height: 10px; border: 2px solid var(--gold-deep); border-radius: 50%; background: var(--gold); }
+  .scene-caption { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; color: var(--gold); font-size: 14px; font-weight: 600; }
+  .merge-scene { background: radial-gradient(ellipse at 78% 60%, rgba(255,209,64,.2), transparent 60%), #151a24; }
+  .merge-copies { position: absolute; top: 108px; left: 12px; width: 44%; display: flex; gap: 1px; }
+  .merge-copy { flex: 1; min-width: 0; text-align: center; }
+  .merge-stars { display: block; color: var(--gold); font-size: 17px; line-height: 1.3; letter-spacing: .08em; text-shadow: 0 0 14px rgba(255,209,64,.45); }
+  .merge-arrow { position: absolute; width: 24px; height: 24px; top: 139px; left: 47%; color: var(--gold); }
+  .merge-result { position: absolute; width: 35%; max-width: 116px; top: 60px; right: 9px; text-align: center; }
+  .merge-result .merge-stars { font-size: 23px; }
+  .battle-scene { background: radial-gradient(ellipse at 20% 75%, rgba(78,159,187,.19), transparent 55%), radial-gradient(ellipse at 90% 50%, rgba(201,114,49,.16), transparent 60%), #151a24; }
+  .battle-board { position: absolute; width: 100%; height: 160px; bottom: 5px; color: rgba(169,176,192,.2); }
+  .battle-unit { position: absolute; width: 26%; max-width: 96px; }
+  .battle-unit::after { content: ""; display: block; width: 65%; height: 4px; margin: 2px auto 0; border-radius: 4px; background: #79c6dd; box-shadow: 0 0 10px rgba(78,159,187,.4); }
+  .battle-unit--ally-back { left: 3%; top: 77px; width: 23%; }
+  .battle-unit--ally-front { left: 20%; top: 94px; z-index: 1; }
+  .battle-unit--rival-back { right: 3%; top: 77px; width: 23%; }
+  .battle-unit--rival-front { right: 20%; top: 94px; z-index: 1; }
+  .battle-unit--rival-back::after, .battle-unit--rival-front::after { background: #e6a575; box-shadow: 0 0 10px rgba(201,114,49,.4); }
+  .battle-versus { position: absolute; top: 104px; left: 50%; transform: translateX(-50%); color: var(--gold); font: 800 20px "Cinzel", Georgia, serif; }
+  .battle-teams { position: absolute; bottom: 10px; left: 20px; right: 20px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+  .battle-teams span:first-child { color: #91d0e3; }
+  .battle-teams span:last-child { color: #e6b087; }
+
+  @media (min-width: 521px) and (max-width: 960px) {
+    .step { display: grid; grid-template-columns: 46% 1fr; align-items: stretch; }
+    .step-body { display: flex; flex-direction: column; justify-content: center; border-top: 0; border-left: 1px solid var(--line); }
+  }
 
   /* telas */
   .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -314,7 +367,8 @@
       url("img/arte-principal.jpg") center / cover no-repeat; }
     .steps { grid-template-columns: 1fr; }
     .shots { grid-template-columns: 1fr; }
-    header.top nav { display: none; }
+    header.top nav { display: flex; }
+    header.top nav a:not(.nav-comps) { display: none; }
   }
   @media (max-width: 520px) {
     body { font-size: 16px; }
@@ -403,6 +457,7 @@
       <a href="#origens">Origens</a>
       <a href="#como-jogar">Como jogar</a>
       <a href="#telas">Telas</a>
+      <a class="nav-comps" href="comps.html">Composições</a>
       <a href="#baixar">Baixar</a>
     </nav>
   </div>
@@ -525,16 +580,56 @@
       </div>
       <div class="steps">
         <article class="step">
+          <div class="step-scene" aria-hidden="true">
+            <span class="scene-label">5 opções a cada round</span>
+            <div class="shop-line">
+              <div class="shop-unit"><picture><source srcset="img/vulto.webp" type="image/webp"><img src="img/vulto.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture><span class="shop-price">1</span></div>
+              <div class="shop-unit"><picture><source srcset="img/presa.webp" type="image/webp"><img src="img/presa.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture><span class="shop-price">1</span></div>
+              <div class="shop-unit shop-unit--chosen"><picture><source srcset="img/rebite.webp" type="image/webp"><img src="img/rebite.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture><span class="shop-price">1</span></div>
+              <div class="shop-unit"><picture><source srcset="img/lamuria.webp" type="image/webp"><img src="img/lamuria.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture><span class="shop-price">1</span></div>
+              <div class="shop-unit"><picture><source srcset="img/balestra.webp" type="image/webp"><img src="img/balestra.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture><span class="shop-price">2</span></div>
+            </div>
+            <span class="scene-caption">Sua próxima peça está aqui</span>
+          </div>
+          <div class="step-body">
           <h3>Recrute</h3>
           <p>A cada round a loja oferece cinco unidades. Compre, guarde ouro para render juros ou troque a loja em busca da peça que falta.</p>
+          </div>
         </article>
         <article class="step">
+          <div class="step-scene merge-scene" aria-hidden="true">
+            <span class="scene-label">3 iguais. Uma mais forte.</span>
+            <div class="merge-copies">
+              <div class="merge-copy"><picture><source srcset="img/rebite.webp" type="image/webp"><img src="img/rebite.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture><span class="merge-stars">★</span></div>
+              <div class="merge-copy"><picture><source srcset="img/rebite.webp" type="image/webp"><img src="img/rebite.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture><span class="merge-stars">★</span></div>
+              <div class="merge-copy"><picture><source srcset="img/rebite.webp" type="image/webp"><img src="img/rebite.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture><span class="merge-stars">★</span></div>
+            </div>
+            <svg class="merge-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+            <div class="merge-result"><picture><source srcset="img/rebite.webp" type="image/webp"><img src="img/rebite.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture><span class="merge-stars">★★</span></div>
+          </div>
+          <div class="step-body">
           <h3>Combine</h3>
           <p>Três unidades iguais viram uma de duas estrelas; três dessas, uma de três. Posicione no tabuleiro e feche as sinergias.</p>
+          </div>
         </article>
         <article class="step">
+          <div class="step-scene battle-scene" aria-hidden="true">
+            <span class="scene-label">O combate é automático</span>
+            <svg class="battle-board" viewBox="0 0 360 160" fill="none" stroke="currentColor" focusable="false">
+              <defs><pattern id="step-hexes" width="52" height="45" patternUnits="userSpaceOnUse" patternTransform="translate(0 10) scale(1 .7)"><path d="M13 0h26l13 22.5L39 45H13L0 22.5Z"/></pattern></defs>
+              <path d="M48 10h264l46 140H2Z" fill="url(#step-hexes)"/>
+            </svg>
+            <picture class="battle-unit battle-unit--ally-back"><source srcset="img/balestra.webp" type="image/webp"><img src="img/balestra.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture>
+            <picture class="battle-unit battle-unit--ally-front"><source srcset="img/rebite.webp" type="image/webp"><img src="img/rebite.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture>
+            <span class="battle-versus">VS</span>
+            <picture class="battle-unit battle-unit--rival-back"><source srcset="img/lamuria.webp" type="image/webp"><img src="img/lamuria.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture>
+            <picture class="battle-unit battle-unit--rival-front"><source srcset="img/presa.webp" type="image/webp"><img src="img/presa.png" alt="" width="420" height="560" loading="lazy" decoding="async"></picture>
+            <div class="battle-teams"><span>Sua tropa</span><span>Tropa rival</span></div>
+          </div>
+          <div class="step-body">
           <h3>Sobreviva</h3>
           <p>As tropas lutam sozinhas contra a de outro jogador. Quem perde, perde vida. O último de pé leva a partida.</p>
+          </div>
         </article>
       </div>
     </div>
@@ -631,6 +726,7 @@
   <div class="wrap">
     <img src="img/logo-branco.png" alt="Tropa Arena" width="1200" height="400">
     <div>Tropa Arena é um jogo original em desenvolvimento. Personagens e arte são próprios do jogo.</div>
+    <p><a href="comps.html">Explore as composições e monte sua tropa</a></p>
   </div>
 </footer>
 

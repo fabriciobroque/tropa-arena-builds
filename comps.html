@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Composições e tier list — Tropa Arena</title>
+  <meta name="description" content="Encontre sua próxima tropa: composições S, A e B com campeões, sinergias, posicionamento, itens e alternativas para montar seu time.">
+  <meta name="theme-color" content="#12151c">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="comps.css">
+  <script src="comps-data.js" defer></script>
+  <script src="comps.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#composicoes">Pular para as composições</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Tropa Arena, início"><img src="img/logo-horizontal.png" alt="Tropa Arena" width="1200" height="400"></a>
+    <nav aria-label="Principal"><a href="index.html">O jogo</a><a href="comps.html" aria-current="page">Composições</a><a class="download-link" href="index.html#baixar">Baixar o jogo</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="guide-hero" aria-labelledby="page-title">
+    <div><p class="eyebrow">GUIA DE CAMPO</p><h1 id="page-title">Toda grande tropa<br>começa com uma <em>ideia.</em></h1><p class="lead">Encontre sua composição. Conheça os campeões.<br class="desktop-break"> Entre na arena com um plano.</p></div>
+    <div class="hero-art" aria-hidden="true"><img class="hero-ally" src="img/rebite.webp" alt="" width="420" height="560"><img class="hero-carry" src="img/soberano.webp" alt="" width="420" height="560"><span class="hero-word">ESTRATÉGIA<br>ANTES DA BATALHA</span></div>
+  </section>
+  <div class="preview-note"><span class="preview-badge">PRÉVIA</span><p><strong>Balanceamento em testes.</strong> Estas composições antecipam a próxima atualização e podem diferir da versão disponível para baixar.</p><span class="updated">02 dez 2026</span></div>
+  <div class="guide-layout">
+    <aside class="filters" aria-label="Filtros de composições">
+      <div class="filter-heading"><h2>Encontre sua tropa</h2><button class="text-button" id="clear-filters" type="button">Limpar</button></div>
+      <label for="search">Campeão ou composição</label><div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><input id="search" type="search" placeholder="Ex.: Matriarca" autocomplete="off"></div>
+      <fieldset><legend>Tier</legend><div class="tier-filters"><button type="button" data-tier="all" aria-pressed="true">Todos</button><button type="button" data-tier="S" aria-pressed="false">S</button><button type="button" data-tier="A" aria-pressed="false">A</button><button type="button" data-tier="B" aria-pressed="false">B</button></div></fieldset>
+      <label for="trait-filter">Sinergia</label><select id="trait-filter"><option value="all">Todas as sinergias</option></select>
+      <label class="checkbox"><input id="mixed-only" type="checkbox"><span>Origens equilibradas<small>4+4, 4+2+2 ou 2+2+2+2</small></span></label>
+      <div class="legend"><h3>Como ler os tiers</h3><p><b class="tier-mini s">S</b> Destaques da amostra</p><p><b class="tier-mini a">A</b> Alternativas fortes</p><p><b class="tier-mini b">B</b> Opções situacionais</p><a href="#metodologia">Entenda a classificação</a></div>
+    </aside>
+    <section id="composicoes" aria-labelledby="list-title">
+      <div class="list-heading"><div><p class="eyebrow">DO TIER S AO B</p><h2 id="list-title">Composições</h2></div><p id="result-count" role="status" aria-live="polite"></p></div>
+      <p class="list-hint">Abra uma tropa para ver formação, itens e alternativas.</p>
+      <div id="comp-list"></div>
+      <div id="empty" hidden><h3>Nenhuma tropa por aqui.</h3><p>Tente outro campeão ou remova um filtro.</p><button id="reset-empty" type="button">Limpar filtros</button></div>
+      <noscript><p>Ative o JavaScript para explorar as composições e seus detalhes.</p></noscript>
+    </section>
+  </div>
+  <section id="metodologia" class="methodology">
+    <p class="eyebrow">UM PONTO DE PARTIDA</p><h2>O plano é seu.<br>A arena decide o resto.</h2>
+    <div class="method-grid"><p>A classificação compara 64 variantes em <strong>161.280 confrontos</strong>, com oito campeões em 2 estrelas e o mesmo investimento: 66 de ouro nas unidades. Cada formação foi testada nos dois lados, com duas posições e cenários com e sem itens.</p><p>A pontuação considera vitórias e metade dos empates: <strong>S ≥ 70%, A ≥ 55% e B ≥ 45%</strong>. Não é chance de vencer uma partida online. As 23 composições aqui são as melhores variantes S–B de cada distribuição avaliada.</p><p>As aberturas e substituições são sugestões para adaptar o plano à loja; elas não recebem a classificação do time final. Ajuste posições ao adversário e priorize unidades melhoradas quando a composição ainda não estiver completa.</p></div>
+  </section>
+</main>
+<footer class="wrap"><a href="index.html"><img src="img/logo-branco.png" alt="Tropa Arena" width="1200" height="400"></a><p>Personagens, arte e estratégia com identidade própria.<br>Tropa Arena está em desenvolvimento.</p><a href="#page-title">Voltar ao topo</a></footer>
+<dialog id="unit-dialog" aria-labelledby="unit-title"><button class="dialog-close" type="button" aria-label="Fechar detalhes">×</button><div id="unit-detail"></div></dialog>
+</body>
+</html>
