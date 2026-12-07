@@ -194,6 +194,9 @@
     .wrap .origins { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 520px) {
+    header.top .wrap { flex-wrap: wrap; }
+    header.top nav { gap: 16px; font-size: 13px; }
+    header.top nav a { white-space: nowrap; }
     /* uma coluna: personagem à esquerda, texto à direita */
     .wrap .origins { grid-template-columns: 1fr; gap: 14px; }
     .origin { flex-direction: row; align-items: stretch; }
@@ -368,7 +371,7 @@
     .steps { grid-template-columns: 1fr; }
     .shots { grid-template-columns: 1fr; }
     header.top nav { display: flex; }
-    header.top nav a:not(.nav-comps) { display: none; }
+    header.top nav a:not(.nav-comps):not(.nav-account) { display: none; }
   }
   @media (max-width: 520px) {
     body { font-size: 16px; }
@@ -459,6 +462,7 @@
       <a href="#telas">Telas</a>
       <a class="nav-comps" href="comps.html">Composições</a>
       <a href="#baixar">Baixar</a>
+      <a class="nav-account" href="conta.html">Minha conta</a>
     </nav>
   </div>
 </header>

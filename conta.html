@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Minha conta — Tropa Arena</title>
+  <meta name="description" content="Entre com sua conta do Tropa Arena para acompanhar seu progresso, histórico de partidas e coleção.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="conta.css">
+  <script src="account-config.js" defer></script>
+  <script src="account-catalog.js" defer></script>
+  <script src="conta.js?v=account-1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="index.html"><img src="img/logo-horizontal.png" width="1200" height="400" alt="Tropa Arena"></a>
+  <nav aria-label="Principal"><a href="index.html">O jogo</a><a href="comps.html">Composições</a><a href="conta.html" aria-current="page">Minha conta</a></nav>
+  <a class="button small download-nav" href="index.html#baixar">Baixar o jogo</a>
+</div></header>
+<main class="wrap" id="main">
+  <p id="notice" class="notice" role="alert" hidden></p>
+  <section id="loading" class="loading" role="status" hidden><span class="loader" aria-hidden="true"></span><h1>Preparando seu painel</h1><p>Buscando os dados da sua conta.</p><button id="retry-session" class="button" type="button" hidden>Tentar novamente</button><button id="leave-session" class="text-button" type="button" hidden>Voltar para o login</button></section>
+  <section id="auth" class="auth-layout" aria-labelledby="auth-heading">
+    <div class="welcome"><p class="eyebrow">ÁREA DO JOGADOR</p><h1 id="auth-heading">Sua tropa.<br>Sua história.<br><em>Sua próxima vitória.</em></h1><p class="lead">Uma só conta para o site e o jogo.<br>Seu progresso continua de onde você parou.</p>
+      <div class="welcome-art" aria-hidden="true"><img src="img/soberano.webp" width="420" height="560" alt=""><span>O SEU LUGAR<br>NA ARENA</span></div>
+      <div class="welcome-benefits"><span>Progresso e nível</span><span>Histórico de partidas</span><span>Sua coleção</span></div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-switch" aria-label="Acesso à conta"><button id="login-mode" type="button" aria-pressed="true">Entrar</button><button id="register-mode" type="button" aria-pressed="false">Criar conta</button></div>
+      <form id="login-form">
+        <h2>Bom ter você de volta.</h2><p class="muted">Use o mesmo e-mail e senha do jogo.</p>
+        <label for="login-email">E-mail</label><input id="login-email" name="email" type="email" autocomplete="username" maxlength="120" placeholder="voce@exemplo.com" required>
+        <label for="login-password">Senha</label><div class="password-field"><input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="72" required><button type="button" data-password="login-password" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
+        <button class="button primary submit" type="submit">Entrar no meu painel</button>
+        <p class="form-note">Ainda não tem conta? <button class="text-button" type="button" id="register-shortcut">Crie a sua.</button></p>
+      </form>
+      <form id="register-form" hidden>
+        <h2>A arena espera por você.</h2><p class="muted">Crie sua conta e use-a também no jogo.</p>
+        <label for="register-name">Nome do jogador</label><input id="register-name" name="name" autocomplete="nickname" minlength="3" maxlength="16" placeholder="Como sua tropa vai chamar você?" aria-describedby="name-hint" required><small id="name-hint">De 3 a 16 caracteres.</small>
+        <label for="register-email">E-mail</label><input id="register-email" name="email" type="email" autocomplete="username" maxlength="120" placeholder="voce@exemplo.com" required>
+        <label for="register-password">Senha</label><div class="password-field"><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" maxlength="72" aria-describedby="password-hint" required><button type="button" data-password="register-password" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div><small id="password-hint">De 6 a 72 caracteres.</small>
+        <label for="register-confirm">Confirmar senha</label><input id="register-confirm" name="confirm" type="password" autocomplete="new-password" minlength="6" maxlength="72" required>
+        <button class="button primary submit" type="submit">Criar minha conta</button>
+      </form>
+      <div class="auth-footer"><span class="little-mark" aria-hidden="true">◆</span><p>Seu login fica ativo nesta aba.<br>Em um computador compartilhado, saia ao terminar.</p></div>
+    </div>
+  </section>
+  <section id="dashboard" hidden aria-labelledby="dashboard-title">
+    <div class="dashboard-top"><p class="eyebrow">SEU QUARTEL-GENERAL</p><div class="dashboard-actions"><button id="refresh" type="button" class="text-button">Atualizar dados</button><button id="logout" type="button" class="quiet-button">Sair da conta</button></div></div>
+    <section class="profile-banner"><div class="profile-intro"><img id="profile-avatar" class="profile-avatar" src="img/account/avatar_1.png" width="112" height="112" alt="Avatar do jogador"><div><span id="profile-badge" class="tag">JOGADOR</span><h1 id="dashboard-title" tabindex="-1">Sua jornada na arena</h1><p class="muted">Cada partida conta uma nova história.</p><button id="edit-profile" type="button" class="text-button">Editar perfil</button></div></div><a href="index.html#baixar" class="button primary">Jogar Tropa Arena</a></section>
+    <div class="stats"><article><p>Nível do perfil</p><strong id="level">—</strong><span>Continue sua jornada</span></article><article><p>Moedas</p><strong id="coins">—</strong><span>Disponíveis na loja do jogo</span></article><article><p>Partidas registradas</p><strong id="matches">—</strong><span>Histórico da sua conta</span></article><article class="xp-card"><p>Próximo nível</p><strong id="xp-label">—</strong><progress id="xp-progress" value="0" max="100" aria-label="Experiência para o próximo nível"></progress><span id="xp-hint">Carregando progresso</span></article></div>
+    <div class="dashboard-grid"><section class="panel history-panel" aria-labelledby="history-title"><div class="section-heading"><div><p class="eyebrow">NA LINHA DE FRENTE</p><h2 id="history-title">Suas últimas partidas</h2></div><span id="history-count" class="tag">HISTÓRICO</span></div><p class="muted section-copy">Resultados e tropas das últimas 20 partidas registradas.</p><div id="history" aria-live="polite"></div></section>
+      <aside class="dashboard-aside"><section class="panel" aria-labelledby="collection-title"><p class="eyebrow">COM A SUA IDENTIDADE</p><h2 id="collection-title">Sua coleção</h2><p class="muted section-copy">Arenas e mascotes que você já tem.</p><div id="collection" aria-live="polite"></div><p class="small-note">Para comprar ou equipar cosméticos, abra a loja no jogo.</p></section><a class="guide-card" href="comps.html"><p class="eyebrow">PREPARE A PRÓXIMA PARTIDA</p><h2>Uma boa tropa<br>começa com um plano.</h2><p>Explore campeões, sinergias e formações.</p><span class="text-link">Ver composições</span></a></aside>
+    </div><p id="updated" class="updated" role="status"></p>
+  </section>
+  <noscript><p class="notice">Ative o JavaScript para criar sua conta ou acessar o painel.</p></noscript>
+</main>
+<footer class="wrap"><img src="img/logo-branco.png" width="1200" height="400" alt="Tropa Arena"><p>Uma tropa com a sua identidade.<br>Um jogo em constante evolução.</p><a href="index.html">Voltar para o início</a></footer>
+<dialog id="profile-dialog" aria-labelledby="edit-title"><form id="profile-form"><div class="section-heading"><h2 id="edit-title">Seu perfil</h2><button type="button" id="close-profile" class="quiet-button" aria-label="Fechar edição">×</button></div><label for="profile-name">Nome do jogador</label><input id="profile-name" name="name" minlength="3" maxlength="16" autocomplete="nickname" required><label for="profile-email">E-mail da conta</label><input id="profile-email" type="email" readonly><fieldset><legend>Escolha seu avatar</legend><div id="avatar-options" class="avatar-options"></div></fieldset><p id="profile-error" role="alert" class="error" hidden></p><button class="button primary submit" type="submit">Salvar perfil</button></form></dialog>
+</body>
+</html>
