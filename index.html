@@ -371,7 +371,7 @@
     .steps { grid-template-columns: 1fr; }
     .shots { grid-template-columns: 1fr; }
     header.top nav { display: flex; }
-    header.top nav a:not(.nav-comps):not(.nav-account) { display: none; }
+    header.top nav a:not(.nav-comps):not(.nav-account):not(.nav-support) { display: none; }
   }
   @media (max-width: 520px) {
     body { font-size: 16px; }
@@ -450,6 +450,7 @@
     .lb-trigger:hover .lb-zoom, .lb-trigger:focus-visible .lb-zoom { transform: none; }
   }
 </style>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 
@@ -462,6 +463,7 @@
       <a href="#telas">Telas</a>
       <a class="nav-comps" href="comps.html">Composições</a>
       <a href="#baixar">Baixar</a>
+      <a class="nav-support" href="suporte.html">Suporte</a>
       <a class="nav-account" href="conta.html">Minha conta</a>
     </nav>
   </div>
